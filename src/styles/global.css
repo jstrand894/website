@@ -1167,6 +1167,8 @@ html.nav-away .research .r-more { top: 1.4rem; }
 .scroll-cue:hover { text-decoration: none; color: var(--purple-2); }
 .scroll-cue i { font-size: 1rem; animation: cue-bob 1.6s ease-in-out infinite; }
 .scroll-cue.gone { opacity: 0; pointer-events: none; transform: translate(-50%, 10px); }
+/* stacked phone layout: the intro runs past the first screen, so a fixed cue would sit on top of the text */
+@media (max-width: 800px) { .scroll-cue { display: none; } }
 @keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-cue i { animation: none; } }
 
