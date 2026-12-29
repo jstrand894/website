@@ -1,7 +1,7 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
 # Needs Settings > Pages > Source set to "GitHub Actions".
-# The CV PDF is not rebuilt here (no LaTeX or Georgia font): the copy in public/ is published,
-# which `npm run build` keeps up to date on a machine that has them.
+# The CV PDF is compiled here too. The build runs on macOS because the CV uses the Georgia font, which
+# macOS includes; LaTeX comes from BasicTeX.
 name: Deploy site
 
 on:
@@ -20,13 +20,19 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
+      - name: Install LaTeX
+        run: |
+          brew install --cask basictex
+          echo /Library/TeX/texbin >> "$GITHUB_PATH"
+          sudo /Library/TeX/texbin/tlmgr update --self
+          sudo /Library/TeX/texbin/tlmgr install ulem
       - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
