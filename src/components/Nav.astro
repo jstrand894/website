@@ -53,6 +53,7 @@ const tools = [
       el.classList.toggle('active', path.startsWith(el.dataset.href!));
     });
     navbar.classList.remove('open');
+    navbar.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
     (document.activeElement as HTMLElement | null)?.blur();
 
     if (navbar.dataset.ready) return;

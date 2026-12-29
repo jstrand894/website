@@ -21,7 +21,7 @@ export interface Publication {
 }
 
 // Newest first.
-export const publications: Publication[] = [
+const entries: Publication[] = [
   {
     title: 'Who will validate the machines? Why AI still needs entomologists',
     authors: 'Strand JR, Beck E, Navarro-Valencia E, Wasserman O, Weppler N, Tobin KN',
@@ -87,3 +87,6 @@ export const publications: Publication[] = [
     cite: '<u>Strand JR</u>, Peterson RKD, Sterling TM, Weaver DK. 2024. Agroecological importance of smooth brome in managing wheat stem sawfly (Hymenoptera: Cephidae) via associated braconid parasitoids. Journal of Economic Entomology. 117(6): 2344–2354.',
   },
 ];
+
+// Anything with a status (such as "In press") is listed first; otherwise the order above is kept.
+export const publications: Publication[] = [...entries].sort((a, b) => Number(!!b.status) - Number(!!a.status));

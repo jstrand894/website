@@ -33,6 +33,9 @@ for (let pass = 0; pass < 2; pass++) { // twice, so page references and links se
 if (!ok) { console.warn('[build-cv] the previous CV PDF was kept.'); process.exit(0); }
 
 copyFileSync(join(dir, 'cv.pdf'), join(out, 'JRS_CV.pdf'));
+// also keep the copy in public/ current: it is what a build without LaTeX (such as the one on GitHub) publishes
+copyFileSync(join(dir, 'cv.pdf'), join('public', 'JRS_CV.pdf'));
+if (existsSync(join('public', 'qmd', 'cv'))) copyFileSync(join(dir, 'cv.pdf'), join('public', 'qmd', 'cv', 'JRS_CV_11-14-25.pdf'));
 if (existsSync(join(out, 'qmd', 'cv'))) copyFileSync(join(dir, 'cv.pdf'), join(out, 'qmd', 'cv', 'JRS_CV_11-14-25.pdf'));
 rmSync(dir, { recursive: true, force: true });
 console.log('[build-cv] wrote docs/JRS_CV.pdf');
