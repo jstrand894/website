@@ -285,6 +285,8 @@ h2 { border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; margin: 2.2re
   .hero { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 0; }
   .portrait { order: -1; max-width: 300px; }
 }
+/* phones: a smaller photo, so the name and intro show without scrolling */
+@media (max-width: 560px) { .hero { gap: 1.4rem; padding: 1.25rem 0; } .portrait { max-width: 210px; } }
 
 /* ---------- cv ---------- */
 .cv-layout { display: grid; grid-template-columns: 190px minmax(0, 820px); justify-content: center; gap: 3rem; margin-top: 2rem; align-items: start; }

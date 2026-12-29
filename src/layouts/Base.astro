@@ -2,6 +2,18 @@
 import Nav from '../components/Nav.astro';
 import { footerLinks, socials, emailScrambled } from '../data/site';
 import { ClientRouter } from 'astro:transitions';
+// Fonts, icons and the photo viewer are served from this site (installed with npm), not from outside services.
+import '@fontsource/ibm-plex-serif/400.css';
+import '@fontsource/ibm-plex-serif/400-italic.css';
+import '@fontsource/ibm-plex-serif/600.css';
+import '@fontsource/noto-serif/400.css';
+import '@fontsource/noto-serif/400-italic.css';
+import '@fontsource/noto-serif/700.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import faSolid from '@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2?url';
+import faBrands from '@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2?url';
+import fancyboxJs from '@fancyapps/ui/dist/fancybox.umd.js?url';
+import fancyboxCss from '@fancyapps/ui/dist/fancybox.css?url';
 import '../styles/global.css';
 
 interface Props { title: string; description?: string; wide?: boolean; noindex?: boolean }
@@ -44,17 +56,11 @@ const { title, wide = false, noindex = false, description = 'Jackson R. Strand â
     <meta name="twitter:image" content={ogImage} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <ClientRouter />
-    <script is:inline defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.js"></script>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-brands-400.woff2" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.css" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.css" /></noscript>
+    <script is:inline defer src={fancyboxJs}></script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={faSolid} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={faBrands} />
+    <link rel="stylesheet" href={fancyboxCss} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={fancyboxCss} /></noscript>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-95KDY0HY4C"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
