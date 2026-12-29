@@ -876,6 +876,7 @@ body { overflow-x: clip; }
 /* ---------- research banner v3: the photo stays pinned and the page slides over it ---------- */
 .research .r-banner { position: sticky; top: 0; z-index: 0; border-radius: 0; }
 .r-sheet {
+  overflow-x: clip; /* hidden logo tooltips would otherwise widen the page on phones */
   position: relative; z-index: 1; width: 100vw; margin-left: calc(50% - 50vw);
   background: #fff; border-radius: 32px 32px 0 0;
   /* the shadow only falls upward (negative spread), so nothing leaks onto the footer below */
@@ -913,6 +914,8 @@ body { overflow-x: clip; }
 /* the section you are not reading fades back */
 .r-bar[data-active="phd"] .rtl-masters, .r-bar[data-active="masters"] .rtl-phd { opacity: 0.38; filter: saturate(0.5); }
 @media (max-width: 1000px) { .r-tl { display: none; } .r-bar { justify-content: flex-start; } }
+/* phones: let the section buttons wrap so none of them runs off the screen */
+@media (max-width: 600px) { .r-bar-chips { flex: 1; min-width: 0; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .r-tl, .rtl-seg { transition: none; } }
 
 /* ---------- 404 page ---------- */

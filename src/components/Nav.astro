@@ -81,6 +81,21 @@ const tools = [
       toggle.setAttribute('aria-expanded', String(open));
     });
 
+    // Tapping anywhere else, or pressing Escape, closes it.
+    const close = () => {
+      navbar.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+    document.addEventListener('click', (e) => {
+      if (!navbar.contains(e.target as Node)) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navbar.classList.contains('open')) {
+        close();
+        (toggle as HTMLElement).focus();
+      }
+    });
+
     // Picking an item from a dropdown closes it right away (it stays hidden until the mouse leaves),
     // and focus is dropped so the persistent navbar does not keep the menu open on the next page.
     navbar.querySelectorAll<HTMLElement>('.dropdown').forEach((dd) => {
